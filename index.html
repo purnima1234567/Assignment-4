@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Job Application Tracker</title>
+
+     <!-- Daisyui + Tailwind CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body>
+  <section class="bg-gray-100">
+
+    <div class="max-w-5xl mx-auto py-10 px-4">
+      <!-- Title -->
+      <h1 class="text-3xl font-bold mb-6">Job Application Tracker</h1>
+
+      <!-- Dashboard Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+
+        <div class="bg-white p-6 rounded-xl shadow text-center">
+          <h2 class="text-gray-500">Total Jobs</h2>
+          <p class="text-3xl font-bold mt-2">8</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow text-center">
+          <h2 class="text-gray-500">Interview</h2>
+          <p id="interviewCount" class="text-3xl font-bold text-green-600 mt-2">0</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow text-center">
+          <h2 class="text-gray-500">Rejected</h2>
+          <p id="rejectedCount" class="text-3xl font-bold text-red-600 mt-2">0</p>
+        </div>
+
+      </div>
+
+      <!-- Available Jobs Section -->
+      <div class="bg-white rounded-xl shadow p-6">
+
+        <!-- Section Header -->
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-xl font-bold">Available Jobs</h2>
+          <p id="jobCounter" class="text-gray-500">8 Jobs</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex gap-4 mb-6">
+
+          <button id="allBtn" onclick="showOnly('available-job', 'allBtn')"
+            class="bg-blue-600 text-white px-4 py-2 rounded-lg">All</button>
+
+          <button id="interviewBtn" onclick="showOnly('interview-job', 'interviewBtn')"
+            class="bg-gray-200 px-4 py-2 rounded-lg">Interview</button>
+
+          <button id="rejectBtn" onclick="showOnly('rejected-job', 'rejectBtn')"
+            class="bg-gray-200 px-4 py-2 rounded-lg">Rejected</button>
+        </div>
+
+        <!-- Job Cards Container -->
+        <div id="available-job">
+          <div class="space-y-4">
+
+            <!-- Card 1 -->
+            <div class="border rounded-lg p-4">
+              <h3 class="text-lg font-semibold">Frontend Developer</h3>
+              <p class="text-gray-600">MediPlus Care</p>
+              <p class="text-sm text-gray-500 mt-1">Dhaka • Full-time</p>
+              <p class="font-medium mt-1">Salary: 60k</p>
+              <p class="status mt-2 mb-4"></p>
+              <p class="text-sm text-gray-500 mt-2">
+                Build modern user interfaces and maintain scalable web applications.
+              </p>
+
+              <div class="mt-3 flex gap-3">
+                <button onclick="toInterview(this)" class="bg-green-500 text-white px-3 py-1 rounded">Interview</button>
+
+                <button onclick="toRejected(this)" class="bg-red-500 text-white px-3 py-1 rounded">Rejected</button>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="border rounded-lg p-4 job-card">
+              <h3 class="text-lg font-semibold">Backend Developer</h3>
+              <p class="text-gray-600">World Dev Agency</p>
+              <p class="text-sm text-gray-500 mt-1">Remote • Full-time</p>
+              <p class="font-medium mt-1">Salary: 80k</p>
+              <p class="status mt-2 mb-4"></p>
+              <p class="text-sm text-gray-500 mt-2">
+                Develop secure APIs and optimize server performance.
+              </p>
+
+              <div class="mt-3 flex gap-3">
+                <button onclick="toInterview(this)" class="bg-green-500 text-white px-3 py-1 rounded">Interview</button>
+
+                <button onclick="toRejected(this)" class="bg-red-500 text-white px-3 py-1 rounded">Rejected</button>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="border rounded-lg p-4 job-card">
+              <h3 class="text-lg font-semibold">UI/UX Designer</h3>
+              <p class="text-gray-600">Soft Tech Lab</p>
+              <p class="text-sm text-gray-500 mt-1">Dhaka • Part-time</p>
+              <p class="font-medium mt-1">Salary: 40k</p>
+              <p class="status mt-2 mb-4"></p>
+              <p class="text-sm text-gray-500 mt-2">
+                Design user-friendly interfaces and improve user experience.
+              </p>
+
+              <div class="mt-3 flex gap-3">
+                <button onclick="toInterview(this)" class="bg-green-500 text-white px-3 py-1 rounded">Interview</button>
+
+                <button onclick="toRejected(this)" class="bg-red-500 text-white px-3 py-1 rounded">Rejected</button>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="border rounded-lg p-4 job-card">
+              <h3 class="text-lg font-semibold">Software Engineer</h>
+              <p class="text-gray-600">Techify Solutions</p>
+              <p class="text-sm text-gray-500 mt-1">USA • Full-time</p>
+              <p class="font-medium mt-1">Salary: 100k</p>
+              <p class="status mt-2 mb-4"></p>
+              <p class="text-sm text-gray-500 mt-2">
+                Build scalable backend systems and microservices.
+              </p>
+
+              <div class="mt-3 flex gap-3">
+                <button onclick="toInterview(this)" class="bg-green-500 text-white px-3 py-1 rounded">Interview</button>
+
+                <button onclick="toRejected(this)" class="bg-red-500 text-white px-3 py-1 rounded">Rejected</button>
+              </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="border rounded-lg p-4 job-card">
+              <h3 class="text-lg font-semibold">React Developer</h3>
+              <p class="text-gray-600">NextGen Apps</p>
+              <p class="text-sm text-gray-500 mt-1">Remote • Contract</p>
+              <p class="font-medium mt-1">Salary: 70k</p>
+              <p class="status mt-2 mb-4"></p>
+              <p class="text-sm text-gray-500 mt-2">
+                Develop modern React applications with reusable components.
+              </p>
+
+              <div class="mt-3 flex gap-3">
+                <button onclick="toInterview(this)" class="bg-green-500 text-white px-3 py-1 rounded">Interview</button>
+
+                <button onclick="toRejected(this)" class="bg-red-500 text-white px-3 py-1 rounded">Rejected</button>
+              </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="border rounded-lg p-4 job-card">
+              <h3 class="text-lg font-semibold">Node.js Developer</h3>
+              <p class="text-gray-600">CloudNet</p>
+              <p class="text-sm text-gray-500 mt-1">Remote • Full-time</p>
+              <p class="font-medium mt-1">Salary: 90k</p>
+              <p class="status mt-2 mb-4"></p>
+              <p class="text-sm text-gray-500 mt-2">
+                Maintain backend services and integrate third-party APIs.
+              </p>
+
+              <div class="mt-3 flex gap-3">
+                <button onclick="toInterview(this)" class="bg-green-500 text-white px-3 py-1 rounded">Interview</button>
+
+                <button onclick="toRejected(this)" class="bg-red-500 text-white px-3 py-1 rounded">Rejected</button>
+              </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="border rounded-lg p-4 job-card">
+              <h3 class="text-lg font-semibold">QA Engineer</h3>
+              <p class="text-gray-600">Innovate Lab</p>
+              <p class="text-sm text-gray-500 mt-1">Dhaka • Full-time</p>
+              <p class="font-medium mt-1">Salary: 50k</p>
+              <p class="status mt-2 mb-4"></p>
+              <p class="text-sm text-gray-500 mt-2">
+                Test applications and ensure software quality.
+              </p>
+
+              <div class="mt-3 flex gap-3">
+                <button onclick="toInterview(this)" class="bg-green-500 text-white px-3 py-1 rounded">Interview</button>
+
+                <button onclick="toRejected(this)" class="bg-red-500 text-white px-3 py-1 rounded">Rejected</button>
+              </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="border rounded-lg p-4 job-card">
+              <h3 class="text-lg font-semibold">UX Researcher</h3>
+              <p class="text-gray-600">Creative Minds</p>
+              <p class="text-sm text-gray-500 mt-1">Remote • Part-time</p>
+              <p class="font-medium mt-1">Salary: 45k</p>
+              <p class="status mt-2 mb-4"></p>
+              <p class="text-sm text-gray-500 mt-2">
+                Conduct user research and analyze feedback data.
+              </p>
+
+              <div class="mt-3 flex gap-3">
+                <button onclick="toInterview(this)" class="bg-green-500 text-white px-3 py-1 rounded">Interview</button>
+                <button onclick="toRejected(this)" class="bg-red-500 text-white px-3 py-1 rounded">Rejected</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- new line -->
+        <div id="interview-job" class="hidden space-y-4"></div>
+
+        <div id="rejected-job" class="hidden space-y-4"></div>
+
+
+      </div>
+
+
+      <!-- No job part -->
+
+      <section id="no-job" class="hidden pt-10">
+        <div class="max-w-5xl mx-auto rounded-xl">
+          <div class="bg-white shadow-md rounded-lg py-16 px-6 text-center">
+
+            <!-- Icon -->
+            <div class="flex justify-center mb-4">
+              <img src="assets/jobs.png" alt="No jobs" class="w-16 h-16 object-contain">
+            </div>
+
+            <!-- Title -->
+            <h2 class="text-xl font-semibold text-gray-800">
+              No jobs available
+            </h2>
+
+
+            <!-- Subtitle -->
+            <p class="text-gray-500 mt-2">
+              Check back soon for new job opportunities
+            </p>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+
+  <script src="js/tabs.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
+
+
